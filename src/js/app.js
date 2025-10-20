@@ -23,25 +23,72 @@ import "../style/index.css";
     }
  */
 function render(variables = {}) {
-  console.log("These are the current variables: ", variables); // print on the console
+  console.log("These are the current variables: ", variables);
+  // Usé const para no tener que hacerlo todo "inline" siento que así debería ser mejor, no? No estoy muy seguro pero me pareció más sencillo de esta manera
+  const avatar =
+    variables.avatarURL || "https://randomuser.me/api/portraits/women/12.jpg";
+  const fullName =
+    variables.name || variables.lastName
+      ? `${variables.name ? variables.name : ""} ${
+          variables.lastName ? variables.lastName : ""
+        }`.trim()
+      : "Agrega un nombre";
+
+  const positionClass = ["position-left", "position-right"].includes(
+    variables.socialMediaPosition
+  )
+    ? variables.socialMediaPosition
+    : "position-right";
+
+  const role = variables.role || "Web Developer";
+
+  const locationText =
+    variables.city || variables.country
+      ? `${variables.city || ""}${
+          variables.city && variables.country ? ", " : ""
+        }${variables.country || ""}`
+      : "Ares, A Coruña";
+
+  const twitterLink = variables.twitter
+    ? `https://twitter.com/${variables.twitter}`
+    : "https://twitter.com/4geeksacademy";
+  const githubLink = variables.github
+    ? `https://github.com/${variables.github}`
+    : "https://github.com/4geeksacademy";
+  const linkedinLink = variables.linkedin
+    ? `https://linkedin.com/in/${variables.linkedin}`
+    : "https://linkedin.com/school/4geeksacademy";
+  const instagramLink = variables.instagram
+    ? `https://instagram.com/${variables.instagram}`
+    : "https://instagram.com/4geeksacademy";
+
+  // print on the console
   // here we ask the logical questions to make decisions on how to build the html
   // if includeCover==false then we reset the cover code without the <img> tag to make the cover transparent.
   let cover = `<div class="cover"><img src="${variables.background}" /></div>`;
-  if (variables.includeCover == false) cover = "<div class='cover'></div>";
+  if (
+    variables.includeCover === false ||
+    variables.includeCover === "false" ||
+    !variables.background
+  ) {
+    cover = `<div class="cover"></div>`;
+  }
 
   // reset the website body with the new html output
-  document.querySelector("#widget_content").innerHTML = `<div class="widget">
+  document.querySelector("#widget_content").innerHTML = `
+          <div class="widget">
             ${cover}
-          <img src="${variables.avatarURL}" class="photo" />
-          <h1>Lucy Boilett</h1>
-          <h2>Web Developer</h2>
-          <h3>Miami, USA</h3>
-          <ul class="position-right">
-            <li><a href="https://twitter.com/4geeksacademy"><i class="fab fa-twitter"></i></a></li>
-            <li><a href="https://github.com/4geeksacademy"><i class="fab fa-github"></i></a></li>
-            <li><a href="https://linkedin.com/school/4geeksacademy"><i class="fab fa-linkedin"></i></a></li>
-            <li><a href="https://instagram.com/4geeksacademy"><i class="fab fa-instagram"></i></a></li>
-          </ul>
+          <img src="${avatar}" class="photo" />
+          <h1>${fullName}</h1>
+          <h2>${role}</h2>
+          <h3>${locationText}</h3>
+          <ul class="${positionClass}">
+          <li><a href="${twitterLink}" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a></li>
+          <li><a href="${githubLink}" target="_blank" rel="noopener"><i class="fab fa-github"></i></a></li>
+          <li><a href="${linkedinLink}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a></li>
+          <li><a href="${instagramLink}" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a></li>
+</ul>
+
         </div>
     `;
 }
@@ -56,7 +103,7 @@ window.onload = function() {
     // this is the image's url that will be used as a background for the profile cover
     background: "https://images.unsplash.com/photo-1511974035430-5de47d3b95da",
     // this is the url for the profile avatar
-    avatarURL: "https://randomuser.me/api/portraits/women/42.jpg",
+    avatarURL: "https://randomuser.me/api/portraits/women/12.jpg",
     // social media bar position (left or right)
     socialMediaPosition: "position-left",
     // social media usernames
